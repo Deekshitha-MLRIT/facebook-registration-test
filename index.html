@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Facebook Registration – Testing Page</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f0f2f5;
+    }
+
+    .container {
+        width: 360px;
+        background: white;
+        padding: 20px;
+        margin: 70px auto;
+        border-radius: 8px;
+        box-shadow: 0px 2px 10px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+        margin-bottom: 5px;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin: 6px 0;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+    }
+
+    label {
+        font-size: 12px;
+        font-weight: bold;
+    }
+
+    .gender {
+        margin: 10px 0;
+        font-size: 14px;
+    }
+
+    button {
+        width: 100%;
+        padding: 10px;
+        background-color: #42b72a;
+        color: white;
+        border: none;
+        font-size: 16px;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+    button:hover {
+        background-color: #36a420;
+    }
+
+    #error {
+        color: red;
+        font-size: 14px;
+        margin-top: 10px;
+        text-align: center;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Create a New Account</h2>
+    <p>It's quick and easy.</p>
+
+    <form onsubmit="return validateForm()">
+
+        <input type="text" id="fname" placeholder="First name">
+        <input type="text" id="lname" placeholder="Last name">
+        <input type="text" id="email" placeholder="Mobile number or email">
+        <input type="password" id="password" placeholder="New password">
+
+        <label>Date of Birth</label>
+        <input type="date" id="dob">
+
+        <label>Gender</label>
+        <div class="gender">
+            <input type="radio" name="gender" value="Male"> Male
+            <input type="radio" name="gender" value="Female"> Female
+            <input type="radio" name="gender" value="Custom"> Custom
+        </div>
+
+        <button type="submit">Sign Up</button>
+        <div id="error"></div>
+
+    </form>
+</div>
+
+<script>
+function validateForm() {
+
+    let fname = document.getElementById("fname").value.trim();
+    let lname = document.getElementById("lname").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value;
+    let dob = document.getElementById("dob").value;
+    let gender = document.querySelector('input[name="gender"]:checked');
+    let error = document.getElementById("error");
+
+    error.innerHTML = "";
+
+    // Smoke Test: Page and form submission
+    console.log("Smoke Test: Form submission triggered");
+
+    // Alpha Testing - Field Validations
+
+    // First Name
+    if (fname === "" || !isNaN(fname)) {
+        error.innerHTML = "Enter a valid First Name";
+        return false;
+    }
+
+    // Last Name
+    if (lname === "" || !isNaN(lname)) {
+        error.innerHTML = "Enter a valid Last Name";
+        return false;
+    }
+
+    // Email or Mobile Validation
+    let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    let mobilePattern = /^[0-9]{10}$/;
+
+    if (!email.match(emailPattern) && !email.match(mobilePattern)) {
+        error.innerHTML = "Enter valid Email or Mobile Number";
+        return false;
+    }
+
+    // Password Validation
+    if (password.length < 8) {
+        error.innerHTML = "Password must be at least 8 characters";
+        return false;
+    }
+
+    // Date of Birth Validation (Age >= 13)
+    if (dob === "") {
+        error.innerHTML = "Please select Date of Birth";
+        return false;
+    }
+
+    let birthDate = new Date(dob);
+    let age = new Date().getFullYear() - birthDate.getFullYear();
+
+    if (age < 13) {
+        error.innerHTML = "You must be at least 13 years old";
+        return false;
+    }
+
+    // Gender Validation
+    if (!gender) {
+        error.innerHTML = "Please select Gender";
+        return false;
+    }
+
+    // Beta Testing Simulation
+    console.log("Beta Test: User entered real-world data");
+
+    alert("Registration Successful!");
+    return true;
+}
+</script>
+
+</body>
+</html>
